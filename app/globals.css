@@ -144,10 +144,13 @@ h1 .edition{font-family:var(--font-body)}
 @media(max-width:399px){.top-actions{gap:0}.top-actions button,.top-actions .icon-button{width:40px;min-width:40px}}
 /* A short colour cross-fade when the visitor switches theme (skipped for reduced motion in app/theme.ts). */
 .theme-switching,.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,fill .3s ease!important}
-/* KTM EduTech logo beside the app name. Only the height is set, so the logo keeps its own proportions; it scales with the title size. */
-h1 .brand-logo{display:block;flex:none;width:auto;height:34px}
-@media(max-width:767px){h1 .brand-logo{height:28px}}
-@media(max-height:600px) and (orientation:landscape){h1 .brand-logo{height:28px}}
+/* KTM EduTech logo beside the title block. Only the height is set, so the logo keeps its own proportions.
+   Desktop, tablet and phone landscape: the logo spans the whole title block (all visible lines). */
+.identity{display:flex;align-items:center;gap:14px}
+.identity .brand-logo{display:block;flex:none;width:auto;height:78px}
+/* Portrait phones: the top buttons share the title row, leaving no room for a full-height logo, so it sits beside the title line instead. */
+@media(max-width:767px){.identity{display:grid;grid-template-columns:auto 1fr;gap:0 9px;align-items:center}.identity-text{display:contents}.identity .eyebrow{grid-area:1/1/2/3}.identity .brand-logo{grid-area:2/1;height:28px}.identity h1{grid-area:2/2}.identity .identity-meta{grid-area:3/1/4/3}}
 /* Below 390px there is no room for the logo, the title and the 3D badge in one row beside the top buttons, so the badge is hidden there. */
 @media(max-width:389px){h1 .edition{display:none}}
-@media(max-width:350px){h1 .brand-logo{height:24px}}
+@media(max-width:350px){.identity .brand-logo{height:24px}}
+@media(max-height:600px) and (orientation:landscape){.identity{display:flex;gap:12px}.identity-text{display:block}.identity .brand-logo{height:48px;margin-top:-9px}}
