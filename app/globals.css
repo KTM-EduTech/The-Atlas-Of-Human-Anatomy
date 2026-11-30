@@ -86,3 +86,14 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 @media(max-width:767px){body:has(.detail-sheet) .view-controls{visibility:hidden}}
 
 @media(max-height:600px) and (orientation:landscape){body:has(.detail-sheet) .bottom-dock{left:12px;right:324px;width:auto;transform:none;max-width:none;margin:0}}
+
+/* Typography: Anton for headings, Poppins for everything else (Google Fonts, loaded in web/index.html). */
+:root{--font-heading:'Anton',Impact,'Arial Narrow Bold',sans-serif;--font-body:'Poppins',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-family:var(--font-body)}
+@theme inline{--font-sans:var(--font-body);--font-heading:var(--font-heading)}
+h1,h2,h3,h4,.panel-heading>span:first-child,.structure-title,[data-slot=sheet-title],.loading strong{font-family:var(--font-heading)!important;font-weight:400!important;font-synthesis:none;letter-spacing:.01em}
+h1 .edition{font-family:var(--font-body)}
+.panel-heading>span:first-child{font-size:16px;line-height:1.2}
+.member-list h3,.about-copy h3{font-size:15px;letter-spacing:.02em}
+.loading strong{font-size:18px}
+.structure-title{letter-spacing:.01em!important}
+@media(min-width:1400px){.system-name{font-size:12px}}
