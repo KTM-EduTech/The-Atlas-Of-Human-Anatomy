@@ -140,7 +140,14 @@ h1 .edition{font-family:var(--font-body)}
 .dark .part-hover{background:#f4f5fbf5;color:#232450;box-shadow:0 5px 18px #00000059}
 .dark .detail-sheet{box-shadow:0 15px 70px #00000059}
 @media(max-width:767px){.dark .layers-panel.mobile-open,.dark .detail-sheet{background:#191a36f5}.dark .bottom-dock{background:#191a36ed}}
-/* The theme toggle adds a third top button; on the narrowest phones the buttons get slightly narrower (still 44px tall) so they clear the title badge. */
-@media(max-width:359px){.top-actions{gap:0}.top-actions button,.top-actions .icon-button{width:40px;min-width:40px}}
+/* The theme toggle adds a third top button; on narrow phones the buttons get slightly narrower (still 44px tall) so they clear the title and logo. */
+@media(max-width:399px){.top-actions{gap:0}.top-actions button,.top-actions .icon-button{width:40px;min-width:40px}}
 /* A short colour cross-fade when the visitor switches theme (skipped for reduced motion in app/theme.ts). */
 .theme-switching,.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,fill .3s ease!important}
+/* KTM EduTech logo beside the app name. Only the height is set, so the logo keeps its own proportions; it scales with the title size. */
+h1 .brand-logo{display:block;flex:none;width:auto;height:34px}
+@media(max-width:767px){h1 .brand-logo{height:28px}}
+@media(max-height:600px) and (orientation:landscape){h1 .brand-logo{height:28px}}
+/* Below 390px there is no room for the logo, the title and the 3D badge in one row beside the top buttons, so the badge is hidden there. */
+@media(max-width:389px){h1 .edition{display:none}}
+@media(max-width:350px){h1 .brand-logo{height:24px}}
