@@ -97,3 +97,68 @@ h1 .edition{font-family:var(--font-body)}
 .loading strong{font-size:18px}
 .structure-title{letter-spacing:.01em!important}
 @media(min-width:1400px){.system-name{font-size:12px}}
+
+/* Dark theme: KTM EduTech navy surfaces with gold accents. Light remains the default; .dark is set on <html> by web/index.html and app/theme.ts. */
+.dark{color-scheme:dark;color:#eceef8;background:#0f1024;--background:#0f1024;--foreground:#eceef8;--card:#191a36;--card-foreground:#eceef8;--popover:#1f2042;--popover-foreground:#eceef8;--primary:#fedc69;--primary-foreground:#232450;--secondary:#272852;--secondary-foreground:#eceef8;--muted:#272852;--muted-foreground:#a9add2;--accent:#2b2c58;--accent-foreground:#eceef8;--border:#ffffff1f;--input:#ffffff26;--ring:#fedc69}
+.dark button:focus-visible,.dark a:focus-visible{outline-color:#fedc69}
+.dark button:not([data-slot]):hover{color:#ffffff;background:#ffffff0d}
+.dark .vignette{background:radial-gradient(ellipse at 51% 43%,transparent 40%,#05061433 100%)}
+.dark .glass{background:#191a36e6;border-color:#ffffff1a;box-shadow:0 2px 5px #00000026,0 16px 48px #0000004d}
+.dark .eyebrow{color:#a9add2}.dark .status-dot{background:#fedc69;box-shadow:0 0 12px #fedc6940}
+.dark .identity-meta{color:#a9add2}.dark .identity-meta span{color:#7d82b0}
+.dark h1 .edition{color:#c5c8e2;border-color:#ffffff2e}
+.dark .top-actions button{color:#dfe2f3;background:#191a36d9;border-color:#ffffff1f}.dark .top-actions button:hover{background:#24254b}
+.dark .top-actions kbd{border-color:#ffffff33}
+.dark .panel-heading{color:#eceef8}.dark .panel-heading .small-number{background:#272852;color:#c5c8e2}
+.dark .layer-presets{background:#22234a}.dark .layer-presets button{color:#b4b8da}
+.dark .layer-presets button[aria-pressed=true]{background:#fedc69;color:#232450;box-shadow:0 1px 3px #00000040}
+.dark .system-list,.dark .detail-scroll{scrollbar-color:#4a4c80 transparent}
+.dark .system-name{color:#8d91bb}.dark .enabled .system-name{color:#e4e6f5}.dark .system-count{color:#a2a6cc}
+.dark .system-dot{box-shadow:0 0 0 2px #ffffff0d}
+.dark .system-row [data-slot=switch]{--primary:#fedc69}.dark .system-row [data-slot=switch-thumb]{background:#232450}
+.dark .system-row [data-slot=switch][data-unchecked]{background:#3a3c6a}.dark .system-row [data-slot=switch][data-unchecked] [data-slot=switch-thumb]{background:#c5c8e2}
+.dark .panel-foot,.dark .panel-foot button{color:#a9add2}.dark .panel-foot{border-top-color:#ffffff1a}
+.dark .layer-presets{border-bottom-color:#ffffff1a}.dark .structure-meta{border-block-color:#ffffff1a}.dark .member-list button{border-bottom-color:#ffffff1a}.dark .detail-actions{border-top-color:#ffffff1a}
+.dark .view-controls button{color:#b4b8da}.dark .view-controls .active{background:#fedc69;color:#232450;box-shadow:0 2px 4px #00000040}
+.dark .view-controls i,.dark .caption-line,.dark .loading-track{background:#ffffff26}
+.dark .scene-caption{color:#a9add2}
+.dark .explode-label{color:#dfe2f3}.dark .explode-label output{background:#272852;border-color:#ffffff14;color:#fedc69}.dark .explode-label output span{color:#a9add2}
+.dark .explode-control [data-slot=slider-track]{background:#33355f}.dark .explode-control [data-slot=slider-range]{background:#fedc69}
+.dark .explode-control [data-slot=slider-thumb]{background:#fedc69;border-color:#232450;box-shadow:0 0 0 1px #fedc6966,0 2px 5px #00000059}
+.dark .slider-endpoints,.dark .dock-reset{color:#a9add2}.dark .dock-reset{border-left-color:#ffffff1f}.dark .dock-layers{border-right-color:#ffffff1f}
+.dark .studio-footer,.dark .studio-footer button{color:#a9add2}.dark .studio-footer b{color:#6f74a3}
+.dark .loading span,.dark .search-note,.dark .context-note,.dark .secondary-action,.dark .member-list h3{color:#a9add2}
+.dark .loading-track i{background:#fedc69}.dark .error button{border-color:#ffffff33}
+.dark .search-panel [data-slot=input-group]{background:#22234a;border-color:#ffffff26}
+.dark .anatomy-search-results{background:#1f2042!important;border-color:#ffffff1f!important;color:#eceef8!important}
+.dark .structure-description{color:#c5c8e2!important}.dark .structure-meta{color:#a9add2}.dark .structure-meta strong{color:#eceef8}
+.dark .primary-action{background:#fedc69;border-color:#fedc69;color:#232450!important}
+.dark .primary-action:hover,.dark .primary-action.active{background:#ffe68f;border-color:#ffe68f}
+.dark .source-link,.dark .about-copy a{color:#fedc69}
+.dark .about-copy{color:#c5c8e2}.dark .about-copy strong,.dark .about-copy h3{color:#eceef8}
+.dark .anatomy-choice [data-slot=select-trigger]{color:#eceef8;background:#191a36d9;border-color:#ffffff26}
+.dark .part-hover{background:#f4f5fbf5;color:#232450;box-shadow:0 5px 18px #00000059}
+.dark .detail-sheet{box-shadow:0 15px 70px #00000059}
+@media(max-width:767px){.dark .layers-panel.mobile-open,.dark .detail-sheet{background:#191a36f5}.dark .bottom-dock{background:#191a36ed}}
+/* The theme toggle adds a third top button; on narrow phones the buttons get slightly narrower (still 44px tall) so they clear the title and logo. */
+@media(max-width:399px){.top-actions{gap:0}.top-actions button,.top-actions .icon-button{width:40px;min-width:40px}}
+/* A short colour cross-fade when the visitor switches theme (skipped for reduced motion in app/theme.ts). */
+.theme-switching,.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,fill .3s ease!important}
+/* KTM EduTech brand lockup: logo + "Human Atlas" title as one unit.
+   --title-size drives both the title and the logo, so they always scale together.
+   The logo sets only its height (width:auto), so its own proportions are always kept. */
+.identity{display:block;--title-size:clamp(26px,1.1vw + 18px,34px)}
+.brand-lockup{display:flex;align-items:center;gap:.36em;font-size:var(--title-size);margin:8px 0 7px;max-width:100%}
+.brand-lockup .brand-logo{display:block;flex:none;width:auto;height:1.18em;max-height:none}
+.identity .brand-lockup h1{font-size:1em;line-height:1.05;margin:0;gap:.3em;white-space:nowrap;min-width:0}
+.identity .brand-lockup h1 .edition{display:inline-flex}
+/* Phones in portrait: about 30% smaller than before (was 28px; now 18-19.5px) so the lockup clears the top buttons. */
+@media(max-width:767px){.identity{--title-size:clamp(17px,2.5vw + 10px,19.5px)}.brand-lockup{margin:6px 0 5px}}
+/* Larger phones and small tablets in portrait (431-767px) can afford a little more. */
+@media(min-width:431px) and (max-width:767px){.identity{--title-size:clamp(19.5px,3vw + 6.5px,24px)}}
+/* Very narrow phones: drop the 3D badge rather than squeeze the title. */
+@media(max-width:339px){.identity .brand-lockup h1 .edition{display:none}}
+/* Phone landscape (piece-count line hidden): compact lockup. */
+@media(max-height:600px) and (orientation:landscape){.identity{--title-size:20px}.brand-lockup{margin:5px 0 0}}
+/* Below 360px the piece-count line can reach under the corner of the top buttons: tighten its separator and move it down so it clears them with room to spare. */
+@media(max-width:359px){.identity .identity-meta{padding-top:4px}.identity .identity-meta span{padding:0 4px}}
