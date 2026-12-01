@@ -160,5 +160,5 @@ h1 .edition{font-family:var(--font-body)}
 @media(max-width:339px){.identity .brand-lockup h1 .edition{display:none}}
 /* Phone landscape (piece-count line hidden): compact lockup. */
 @media(max-height:600px) and (orientation:landscape){.identity{--title-size:20px}.brand-lockup{margin:5px 0 0}}
-/* Below 360px the piece-count line can reach under the corner of the top buttons; nudge it down to clear them. */
-@media(max-width:359px){.identity .identity-meta{padding-top:3px}}
+/* Below 360px the piece-count line can reach under the corner of the top buttons: tighten its separator and move it down so it clears them with room to spare. */
+@media(max-width:359px){.identity .identity-meta{padding-top:4px}.identity .identity-meta span{padding:0 4px}}
