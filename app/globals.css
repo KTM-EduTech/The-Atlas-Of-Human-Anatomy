@@ -144,13 +144,21 @@ h1 .edition{font-family:var(--font-body)}
 @media(max-width:399px){.top-actions{gap:0}.top-actions button,.top-actions .icon-button{width:40px;min-width:40px}}
 /* A short colour cross-fade when the visitor switches theme (skipped for reduced motion in app/theme.ts). */
 .theme-switching,.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,fill .3s ease!important}
-/* KTM EduTech logo beside the title block. Only the height is set, so the logo keeps its own proportions.
-   Desktop, tablet and phone landscape: the logo spans the whole title block (all visible lines). */
-.identity{display:flex;align-items:center;gap:14px}
-.identity .brand-logo{display:block;flex:none;width:auto;height:78px}
-/* Portrait phones: the top buttons share the title row, leaving no room for a full-height logo, so it sits beside the title line instead. */
-@media(max-width:767px){.identity{display:grid;grid-template-columns:auto 1fr;gap:0 9px;align-items:center}.identity-text{display:contents}.identity .eyebrow{grid-area:1/1/2/3}.identity .brand-logo{grid-area:2/1;height:28px}.identity h1{grid-area:2/2}.identity .identity-meta{grid-area:3/1/4/3}}
-/* Below 390px there is no room for the logo, the title and the 3D badge in one row beside the top buttons, so the badge is hidden there. */
-@media(max-width:389px){h1 .edition{display:none}}
-@media(max-width:350px){.identity .brand-logo{height:24px}}
-@media(max-height:600px) and (orientation:landscape){.identity{display:flex;gap:12px}.identity-text{display:block}.identity .brand-logo{height:48px;margin-top:-9px}}
+/* KTM EduTech brand lockup: logo + "Human Atlas" title as one unit.
+   --title-size drives both the title and the logo, so they always scale together.
+   The logo sets only its height (width:auto), so its own proportions are always kept. */
+.identity{display:block;--title-size:clamp(26px,1.1vw + 18px,34px)}
+.brand-lockup{display:flex;align-items:center;gap:.36em;font-size:var(--title-size);margin:8px 0 7px;max-width:100%}
+.brand-lockup .brand-logo{display:block;flex:none;width:auto;height:1.18em;max-height:none}
+.identity .brand-lockup h1{font-size:1em;line-height:1.05;margin:0;gap:.3em;white-space:nowrap;min-width:0}
+.identity .brand-lockup h1 .edition{display:inline-flex}
+/* Phones in portrait: about 30% smaller than before (was 28px; now 18-19.5px) so the lockup clears the top buttons. */
+@media(max-width:767px){.identity{--title-size:clamp(17px,2.5vw + 10px,19.5px)}.brand-lockup{margin:6px 0 5px}}
+/* Larger phones and small tablets in portrait (431-767px) can afford a little more. */
+@media(min-width:431px) and (max-width:767px){.identity{--title-size:clamp(19.5px,3vw + 6.5px,24px)}}
+/* Very narrow phones: drop the 3D badge rather than squeeze the title. */
+@media(max-width:339px){.identity .brand-lockup h1 .edition{display:none}}
+/* Phone landscape (piece-count line hidden): compact lockup. */
+@media(max-height:600px) and (orientation:landscape){.identity{--title-size:20px}.brand-lockup{margin:5px 0 0}}
+/* Below 360px the piece-count line can reach under the corner of the top buttons; nudge it down to clear them. */
+@media(max-width:359px){.identity .identity-meta{padding-top:3px}}
